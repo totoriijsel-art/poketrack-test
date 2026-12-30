@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f20">
+<title>PokéTrack</title>
+<style>
+:root{color-scheme:dark;--bg:#080f20;--panel:#121f36;--panel2:#192b49;--blue:#2687ff;--muted:#9aacc8;--line:#263957}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#18345c 0,#080f20 42%);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f4f7ff}
+.app{max-width:480px;min-height:100vh;margin:auto;padding:22px 18px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 24px}.brand{font-size:25px;font-weight:850;letter-spacing:.3px}.brand span{color:#55aaff}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}
+.avatar{width:42px;height:42px;border-radius:14px;background:#1b3152;display:grid;place-items:center;border:1px solid #31527d}
+.hero{padding:21px;border-radius:22px;background:linear-gradient(135deg,#17345d,#10213b 70%);border:1px solid #294a73;overflow:hidden;position:relative}
+.eyebrow{font-size:11px;color:#8dc5ff;font-weight:800;letter-spacing:1.4px}.hero h1{font-size:27px;line-height:1.12;margin:10px 0}.hero p{color:#c0cee3;font-size:13px;line-height:1.5;max-width:290px;margin:0}
+.orb{position:absolute;right:-20px;bottom:-35px;width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ed9ff,#3479d7 35%,#152d57 70%);opacity:.8;filter:drop-shadow(0 0 24px #2687ff66)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 25px}.stat{background:#111e34;border:1px solid var(--line);border-radius:17px;padding:15px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin:7px 0 2px}.section{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 12px}.section h2{font-size:16px;margin:0}.section span{font-size:11px;color:#73baff}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:16px;text-align:left;color:white;cursor:pointer}.tile .ico{font-size:24px}.tile b{display:block;margin-top:10px;font-size:14px}.tile small{display:block;color:var(--muted);margin-top:4px}
+.primary{width:100%;border:0;border-radius:17px;background:linear-gradient(100deg,#1673e8,#319cff);color:white;padding:16px;font-weight:800;font-size:14px;cursor:pointer;margin-top:18px;box-shadow:0 9px 28px #0876e544}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#0c1729ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 8px max(12px,env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#91a4c1;font-size:10px;padding:6px 2px;cursor:pointer}nav button strong{display:block;font-size:20px;margin-bottom:3px;font-weight:500}nav button.active{color:#68b8ff}
+.page{display:none}.page.active{display:block}.back{background:none;border:0;color:#83c2ff;padding:0 0 18px;cursor:pointer;font-size:13px}
+.cardrow{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;margin:10px 0}.thumb{width:54px;height:72px;border-radius:9px;background:linear-gradient(145deg,#345b8d,#16223a);display:grid;place-items:center;font-size:24px}.cardrow small{color:var(--muted)}.cardrow strong{display:block;margin-bottom:5px}
+input[type=file]{width:100%;padding:14px;background:var(--panel);border:1px dashed #4773a8;border-radius:14px;color:var(--muted)}
+.note{color:var(--muted);font-size:12px;line-height:1.5}.empty{padding:28px 16px;text-align:center;color:var(--muted);background:var(--panel);border-radius:16px}
+.profilebox{background:var(--panel);padding:18px;border-radius:17px;border:1px solid var(--line);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">Poké<span>Track</span></div><div class="sub">COLLECTION MANAGER</div></div><div class="avatar">◉</div></header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">TON ESPACE PERSONNEL</div><h1>Cartes Pokémon</h1><p>Scanne, organise et suis la valeur de ta collection au même endroit.</p><div class="orb"></div></div>
+ <div class="stats"><div class="stat"><small>Cartes dans l’inventaire</small><strong id="count">0</strong><small>cartes enregistrées</small></div><div class="stat"><small>Valeur estimée</small><strong id="total">0,00 €</strong><small>estimation indicative</small></div></div>
+ <div class="section"><h2>Accès rapides</h2><span>POKÉTRACK</span></div>
+ <div class="quick">
+  <button class="tile" onclick="show('scanner')"><div class="ico">▦</div><b>Scanner mes cartes</b><small>Identifier une carte</small></button>
+  <button class="tile" onclick="show('inventory')"><div class="ico">▤</div><b>Mon inventaire</b><small>Retrouver mes cartes</small></button>
+ </div>
+ <button class="primary" onclick="show('scanner')">＋  Scanner une carte</button>
+</section>
+
+<section id="scanner" class="page">
+ <button class="back" onclick="show('home')">← Retour à l’accueil</button>
+ <div class="section"><h2>Scanner une carte</h2><span>ÉTAPE 1 / 2</span></div>
+ <p class="note">Choisis une photo de ta carte. Cette première version prépare l’ajout à l’inventaire ; la reconnaissance automatique et les prix en direct seront intégrés ensuite.</p>
+ <input id="photo" type="file" accept="image/*" capture="environment">
+ <div id="preview" style="margin-top:12px"></div>
+ <div style="margin-top:18px"><label class="note" for="cardname">Nom de la carte</label><input id="cardname" placeholder="Ex. Dracaufeu" style="width:100%;padding:13px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:white"></div>
+ <div style="margin-top:14px"><label class="note" for="price">Valeur estimée (€)</label><input id="price" type="number" min="0" step=".01" placeholder="Ex. 25,00" style="width:100%;padding:13px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:white"></div>
+ <button class="primary" onclick="addCard()">Ajouter à mon inventaire</button>
+ <p class="note">Pour l’instant, le nom et le prix sont à confirmer manuellement. Ne prends pas cette estimation comme un prix de vente garanti.</p>
+</section>
+
+<section id="inventory" class="page">
+ <button class="back" onclick="show('home')">← Retour à l’accueil</button>
+ <div class="section"><h2>Mon inventaire</h2><span id="invcount">0 CARTE</span></div>
+ <div id="cards"></div>
+</section>
+
+<section id="profile" class="page">
+ <button class="back" onclick="show('home')">← Retour à l’accueil</button>
+ <div class="section"><h2>Mon profil</h2></div>
+ <div class="profilebox"><strong>PokéTrack</strong><br><span class="note">Ton espace personnel de collection Pokémon.</span><hr style="border-color:var(--line)"><span class="note">Version prototype<br>Les données de cette démo sont conservées dans ce navigateur sur cet appareil.</span></div>
+</section>
+</main>
+</div>
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><strong>⌂</strong>Accueil</button>
+<button data-page="scanner" onclick="show('scanner')"><strong>▦</strong>Scanner</button>
+<button data-page="inventory" onclick="show('inventory')"><strong>▤</strong>Inventaire</button>
+<button data-page="profile" onclick="show('profile')"><strong>◉</strong>Profil</button>
+</nav>
+<script>
+let cards=JSON.parse(localStorage.getItem('poketrack-cards')||'[]');
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='inventory')renderCards();updateStats();window.scrollTo(0,0)}
+function updateStats(){document.getElementById('count').textContent=cards.length;let total=cards.reduce((s,c)=>s+(Number(c.price)||0),0);document.getElementById('total').textContent=total.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});document.getElementById('invcount').textContent=cards.length+' CARTE'+(cards.length>1?'S':'')}
+document.getElementById('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);document.getElementById('preview').innerHTML='<img alt="Aperçu de la carte" src="'+url+'" style="max-width:180px;max-height:240px;border-radius:12px;border:1px solid #4773a8">';});
+function addCard(){let name=document.getElementById('cardname').value.trim();let price=Number(document.getElementById('price').value);if(!name){alert('Ajoute le nom de la carte.');return}if(!document.getElementById('price').value||price<0){alert('Ajoute une valeur estimée valide.');return}cards.push({name,price});localStorage.setItem('poketrack-cards',JSON.stringify(cards));document.getElementById('cardname').value='';document.getElementById('price').value='';document.getElementById('photo').value='';document.getElementById('preview').innerHTML='';show('inventory')}
+function renderCards(){let el=document.getElementById('cards');if(!cards.length){el.innerHTML='<div class="empty">Ton inventaire est vide.<br>Scanne ou ajoute ta première carte pour commencer.</div>';return}el.innerHTML=cards.map((c,i)=>'<div class="cardrow"><div class="thumb">✦</div><div style="flex:1"><strong>'+escapeHtml(c.name)+'</strong><small>Valeur saisie : '+Number(c.price).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+'</small></div><button aria-label="Supprimer" onclick="removeCard('+i+')" style="background:none;border:0;color:#ff8b9b;font-size:19px">×</button></div>').join('')}
+function removeCard(i){cards.splice(i,1);localStorage.setItem('poketrack-cards',JSON.stringify(cards));renderCards();updateStats()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+updateStats();renderCards();
+</script>
+</body></html>
